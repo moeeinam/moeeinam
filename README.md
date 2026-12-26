@@ -1,6 +1,6 @@
-<div align="center">
-  <img src="./network.svg" alt="Moein — network and infrastructure engineering. A schematic of connected service paths." width="100%">
-</div>
+<p align="center">
+  <img src="./network.svg" alt="Moein — Network &amp; Infrastructure. Linux, VMware, Automation." width="100%">
+</p>
 
 Network and infrastructure engineer working with Linux, VMware, and network operations. I’m building toward platform engineering through automation.
 
@@ -17,7 +17,3 @@ Network and infrastructure engineer working with Linux, VMware, and network oper
 | Project | Purpose |
 | --- | --- |
 | [Wheelhouse Matrix](https://github.com/moeeinam/wheelhouse-matrix#readme) | Check local Python wheels against pinned packages and compatibility tags captured on deployment targets. |
-
-## Fork
-
-[MagiskOnWSA](https://github.com/moeeinam/MagiskOnWSA) *(currently unavailable)* — A fork of a project for integrating Magisk and Google Apps into Windows Subsystem for Android.
