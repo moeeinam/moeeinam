@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="title desc">
+  <title id="title">Moein — Network &amp; Infrastructure</title>
+  <desc id="desc">A technical network diagram with connected lavender and mint paths on a dark background.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#a9a0dc" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#18182d"/>
+      <stop offset="1" stop-color="#242540"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="998" height="268" rx="18" fill="url(#background)" stroke="#41405f"/>
+  <rect x="500" y="1" width="480" height="268" fill="url(#grid)"/>
+  <path d="M36 35H70" stroke="#88e8c2" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" fill="#b9afea" font-size="12" letter-spacing="2">
+    <text x="82" y="40">ENGINEERING PROFILE</text>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="36" y="118" fill="#f3f0ff" font-weight="700" font-size="64" letter-spacing="-2">Moein</text>
+    <text x="39" y="158" fill="#c6bcff" font-weight="600" font-size="25">Network &amp; Infrastructure</text>
+    <text x="40" y="201" fill="#c9cadb" font-size="17">Linux  ·  VMware  ·  Automation</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M505 135H587L631 91H720L764 47H885" stroke="#ae9aff" stroke-width="3"/>
+    <path d="M505 135H665L710 180H819L859 220H959" stroke="#80e7bf" stroke-width="3"/>
+    <path d="M631 91V45H692" stroke="#ae9aff" stroke-width="2" opacity=".65"/>
+    <path d="M710 180V135L755 90H839L882 133H959" stroke="#80e7bf" stroke-width="2" opacity=".65"/>
+    <path d="M587 135L630 178H664L704 218H773" stroke="#ae9aff" stroke-width="2" opacity=".65"/>
+    <path d="M885 47L923 85H959" stroke="#ae9aff" stroke-width="2" opacity=".65"/>
+  </g>
+  <g fill="#24243d" stroke="#b5a4ff" stroke-width="2.5">
+    <circle cx="587" cy="135" r="6"/>
+    <circle cx="631" cy="91" r="6"/>
+    <circle cx="764" cy="47" r="6"/>
+    <circle cx="885" cy="47" r="5"/>
+    <circle cx="692" cy="45" r="4"/>
+    <circle cx="773" cy="218" r="4"/>
+  </g>
+  <g fill="#24243d" stroke="#80e7bf" stroke-width="2.5">
+    <circle cx="665" cy="135" r="6"/>
+    <circle cx="710" cy="180" r="6"/>
+    <circle cx="819" cy="180" r="6"/>
+    <circle cx="839" cy="90" r="5"/>
+    <circle cx="959" cy="133" r="4"/>
+    <circle cx="959" cy="220" r="4"/>
+    <circle cx="959" cy="85" r="4"/>
+  </g>
+</svg>
