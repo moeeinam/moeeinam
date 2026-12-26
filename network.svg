@@ -1,49 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="292" viewBox="0 0 1120 292" role="img" aria-labelledby="title description">
   <title id="title">Moein — Network &amp; Infrastructure</title>
-  <desc id="desc">A technical network diagram with connected lavender and mint paths on a dark background.</desc>
+  <desc id="description">Linux, VMware and automation. An isometric server stack links two network switches.</desc>
+  <style>
+    :root {
+      --paper:#f6f9fc; --mist:#eaf5ff; --halo:#a9ece9; --edge:#d7e2eb;
+      --ink:#142538; --body:#214863; --muted:#435e70; --accent:#008c91;
+      --grid:#427dae; --grid-alpha:.13; --route:#549ebe; --blue:#1978d0; --teal:#079998;
+      --metal:#ffffff; --bevel:#d5e8f7; --front:#e4f0fa; --side:#aec7e0;
+      --line:#779bbd; --vent:#6386aa; --socket:#183f65; --shadow:#195487;
+      --rim:#ffffff; --hub:#046acb; --face:#0958a8; --floor:#d8eaf8;
+    }
+    @media (prefers-color-scheme:dark) {
+      :root {
+        --paper:#141c26; --mist:#0d2032; --halo:#075355; --edge:#303e4d;
+        --ink:#f0f6fc; --body:#c6e4ff; --muted:#a3b9cc; --accent:#41decb;
+        --grid:#74b9ed; --grid-alpha:.12; --route:#367299; --blue:#58acff; --teal:#28d1c4;
+        --metal:#405c79; --bevel:#263e59; --front:#223956; --side:#172d47;
+        --line:#6084a9; --vent:#53769a; --socket:#081d34; --shadow:#020911;
+        --rim:#81afda; --hub:#0d68bf; --face:#0b4a89; --floor:#112e46;
+      }
+    }
+    text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif }
+    .wires { fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round }
+    .unit { stroke:var(--line);stroke-width:1.25;stroke-linejoin:round }
+    .port { fill:var(--socket);stroke:var(--vent);stroke-width:1 }
+    .compact { display:none }
+    @media (max-width:560px) {
+      .desktop { display:none }
+      .compact { display:inline }
+    }
+  </style>
   <defs>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M24 0H0V24" fill="none" stroke="#a9a0dc" stroke-opacity=".09" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#18182d"/>
-      <stop offset="1" stop-color="#242540"/>
+    <linearGradient id="wash" x1="0" x2="1" y1="0" y2=".08">
+      <stop stop-color="var(--paper)" offset=".3"/><stop stop-color="var(--mist)" offset="1"/>
     </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="var(--halo)" stop-opacity=".68"/><stop offset="1" stop-color="var(--halo)" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x2="0.9" y2=".65">
+      <stop stop-color="var(--metal)"/><stop offset="1" stop-color="var(--bevel)"/>
+    </linearGradient>
+    <linearGradient id="lid" x1=".1" y1=".75" x2="1" y2=".12">
+      <stop stop-color="#0868d9"/><stop offset=".48" stop-color="#0b92e4"/><stop offset="1" stop-color="#12d3bd"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0" offset=".38"/><stop stop-color="white" offset=".65"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0 80 40M0 40 80 0" stroke="var(--grid)" fill="none" stroke-width="1"/>
+      <circle cx="40" cy="20" r="2.4" fill="var(--grid)"/>
+    </pattern>
+    <mask id="east"><rect width="1120" height="292" fill="url(#fade)"/></mask>
+    <clipPath id="frame"><rect x="1" y="1" width="1118" height="290" rx="18"/></clipPath>
+    <path id="tile" d="M-102 -6 -12 -51 Q0 -57 12 -51 L102 -6 Q114 0 102 6 L12 51 Q0 57 -12 51 L-102 6 Q-114 0 -102 -6Z"/>
+    <path id="shell" d="M-108 0V19 Q-108 22 -102 25 L-12 70 Q0 76 12 70 L102 25 Q108 22 108 19 V0Z"/>
+    <path id="shade" d="M0 54V73 Q6 73 12 70 L102 25 Q108 22 108 19V0 L0 0Z"/>
+    <g id="indicator">
+      <rect x="0" y="0" width="24" height="8" rx="4" fill="var(--socket)"/>
+      <circle cx="5" cy="4" r="2.1" fill="#40efbd"/>
+      <circle cx="12" cy="4" r="2.1" fill="#40efbd"/>
+      <circle cx="19" cy="4" r="2.1" fill="#67bbff"/>
+    </g>
+    <g id="vents" stroke="var(--vent)" stroke-width="2.2" stroke-linecap="round">
+      <path d="M0 0v7m5 -7v7m5 -7v7m5 -7v7m5 -7v7m5 -7v7m5 -7v7m5 -7v7m5 -7v7m5 -7v7m5 -7v7"/>
+    </g>
+    <g id="case" class="unit">
+      <use xlink:href="#shell" fill="var(--front)"/>
+      <use xlink:href="#shade" fill="var(--side)" stroke="none"/>
+      <use xlink:href="#tile" fill="url(#metal)"/>
+      <use xlink:href="#tile" transform="translate(0 1) scale(.96)" fill="none" stroke="var(--rim)" opacity=".8"/>
+    </g>
+    <g id="server">
+      <use xlink:href="#case"/>
+      <g transform="matrix(1 .5 0 1 -95 16)">
+        <use xlink:href="#indicator"/>
+        <g class="port">
+          <rect x="40" y="-1" width="11" height="10" rx="2"/>
+          <rect x="54" y="-1" width="11" height="10" rx="2"/>
+          <rect x="68" y="-1" width="11" height="10" rx="2"/>
+        </g>
+      </g>
+      <use xlink:href="#vents" transform="matrix(1 -.5 0 1 36 42)"/>
+    </g>
+    <g id="switch">
+      <use xlink:href="#tile" transform="translate(0 34) scale(1.09)" fill="var(--shadow)" opacity=".12"/>
+      <use xlink:href="#tile" transform="translate(0 26) scale(1.01)" fill="var(--shadow)" opacity=".24"/>
+      <use xlink:href="#case"/>
+      <use xlink:href="#indicator" transform="matrix(1 .5 0 1 -91 18)"/>
+      <use xlink:href="#vents" transform="matrix(1 -.5 0 1 24 48)"/>
+      <path d="M-40 -5 3 -26m-21 -2 21 2 -5 10M40 5 -3 26m21 2 -21 -2 5 -10" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="node">
+      <ellipse rx="9" ry="5" fill="var(--paper)" stroke="currentColor" stroke-width="2.2"/>
+      <ellipse rx="3.5" ry="1.9" fill="currentColor"/>
+    </g>
   </defs>
-  <rect x="1" y="1" width="998" height="268" rx="18" fill="url(#background)" stroke="#41405f"/>
-  <rect x="500" y="1" width="480" height="268" fill="url(#grid)"/>
-  <path d="M36 35H70" stroke="#88e8c2" stroke-width="3" stroke-linecap="round"/>
-  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" fill="#b9afea" font-size="12" letter-spacing="2">
-    <text x="82" y="40">ENGINEERING PROFILE</text>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="292" fill="url(#wash)"/>
+    <ellipse cx="898" cy="107" rx="340" ry="226" fill="url(#aura)"/>
+    <rect width="1120" height="292" fill="url(#grid)" opacity="var(--grid-alpha)" mask="url(#east)"/>
+    <g transform="translate(0 10)">
+    <g class="wires">
+      <path d="M488 60 800 216 1136 48M588 -20 1148 260M520 320 1184 -12M480 120 868 -74" stroke="var(--route)" opacity=".42" stroke-width="1.25" stroke-dasharray="3 7"/>
+      <path d="M510 108 600 153 676 115 810 182 901 136 1010 190 1142 124" stroke="var(--route)" opacity=".68" stroke-width="1.8"/>
+      <path d="M600 153 576 165Q564 171 576 177L689 234Q701 240 713 234L816 182 974 103 1048 66Q1060 60 1048 54L919 -10" stroke="var(--teal)"/>
+      <path d="M598 153 643 131Q655 125 643 119L558 76M670 -12 788 47Q800 53 812 47L920 -7M816 180 923 234Q935 240 947 234L1040 188Q1052 182 1040 176L998 155Q986 149 998 143L1132 76" stroke="var(--blue)"/>
+      <path d="M606 192 628 203M860 202 884 214M1014 83 1030 75" stroke="var(--rim)" stroke-width="3"/>
+    </g>
+    <g color="var(--blue)">
+      <use xlink:href="#node" x="558" y="76"/><use xlink:href="#node" x="935" y="237"/>
+      <use xlink:href="#node" x="1080" y="102"/>
+    </g>
+    <g color="var(--teal)">
+      <use xlink:href="#node" x="701" y="237"/><use xlink:href="#node" x="1000" y="30"/>
+    </g>
+    <use xlink:href="#switch" transform="translate(600 139) scale(.53)" color="var(--blue)"/>
+    <use xlink:href="#switch" transform="translate(984 86) scale(.53)" color="var(--teal)"/>
+    <g transform="translate(808 77)">
+      <use xlink:href="#tile" transform="translate(0 115) scale(1.2)" fill="var(--shadow)" opacity=".07"/>
+      <use xlink:href="#tile" transform="translate(0 109) scale(1.1)" fill="var(--shadow)" opacity=".14"/>
+      <use xlink:href="#tile" transform="translate(0 105) scale(1.03)" fill="var(--shadow)" opacity=".2"/>
+      <use xlink:href="#server" y="80"/>
+      <use xlink:href="#server" y="53"/>
+      <use xlink:href="#server" y="26"/>
+      <use xlink:href="#shell" fill="var(--hub)" stroke="var(--hub)" stroke-width="1.5"/>
+      <use xlink:href="#shade" fill="var(--face)"/>
+      <use xlink:href="#tile" fill="url(#lid)" stroke="var(--hub)" stroke-width="1"/>
+      <use xlink:href="#tile" fill="none" stroke="#a2f5ff" stroke-width="1" opacity=".65" transform="scale(.97)"/>
+      <use xlink:href="#indicator" transform="matrix(1 .5 0 1 -95 16)"/>
+      <path d="M31 48 88 19" stroke="#38d7d4" stroke-width="3.5" stroke-linecap="round"/>
+      <g stroke="white" fill="none" stroke-width="5.5" stroke-linejoin="round">
+        <path d="M-33 -8 0 9 33 -8"/>
+        <ellipse cx="-38" cy="-11" rx="11" ry="6.5" fill="#128fdf"/>
+        <ellipse cx="38" cy="-11" rx="11" ry="6.5" fill="#0ab4d4"/>
+        <ellipse cx="0" cy="12" rx="13" ry="7.5" fill="#0b88dd"/>
+      </g>
+    </g>
+    </g>
   </g>
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="36" y="118" fill="#f3f0ff" font-weight="700" font-size="64" letter-spacing="-2">Moein</text>
-    <text x="39" y="158" fill="#c6bcff" font-weight="600" font-size="25">Network &amp; Infrastructure</text>
-    <text x="40" y="201" fill="#c9cadb" font-size="17">Linux  ·  VMware  ·  Automation</text>
+  <rect x="1" y="1" width="1118" height="290" rx="18" stroke="var(--edge)" fill="none" stroke-width="1.5"/>
+  <g class="desktop">
+    <text x="54" y="120" font-size="90" font-weight="700" letter-spacing="-4" fill="var(--ink)">Moein<tspan fill="var(--accent)">.</tspan></text>
+    <text x="59" y="169" font-size="31" font-weight="600" letter-spacing="-.7" fill="var(--body)">Network &amp; Infrastructure</text>
+    <text x="59" y="221" font-size="23" font-weight="400" fill="var(--muted)">Linux<tspan fill="var(--accent)" font-weight="700">&#8194;·&#8194;</tspan>VMware<tspan fill="var(--accent)" font-weight="700">&#8194;·&#8194;</tspan>Automation</text>
   </g>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M505 135H587L631 91H720L764 47H885" stroke="#ae9aff" stroke-width="3"/>
-    <path d="M505 135H665L710 180H819L859 220H959" stroke="#80e7bf" stroke-width="3"/>
-    <path d="M631 91V45H692" stroke="#ae9aff" stroke-width="2" opacity=".65"/>
-    <path d="M710 180V135L755 90H839L882 133H959" stroke="#80e7bf" stroke-width="2" opacity=".65"/>
-    <path d="M587 135L630 178H664L704 218H773" stroke="#ae9aff" stroke-width="2" opacity=".65"/>
-    <path d="M885 47L923 85H959" stroke="#ae9aff" stroke-width="2" opacity=".65"/>
-  </g>
-  <g fill="#24243d" stroke="#b5a4ff" stroke-width="2.5">
-    <circle cx="587" cy="135" r="6"/>
-    <circle cx="631" cy="91" r="6"/>
-    <circle cx="764" cy="47" r="6"/>
-    <circle cx="885" cy="47" r="5"/>
-    <circle cx="692" cy="45" r="4"/>
-    <circle cx="773" cy="218" r="4"/>
-  </g>
-  <g fill="#24243d" stroke="#80e7bf" stroke-width="2.5">
-    <circle cx="665" cy="135" r="6"/>
-    <circle cx="710" cy="180" r="6"/>
-    <circle cx="819" cy="180" r="6"/>
-    <circle cx="839" cy="90" r="5"/>
-    <circle cx="959" cy="133" r="4"/>
-    <circle cx="959" cy="220" r="4"/>
-    <circle cx="959" cy="85" r="4"/>
+  <g class="compact">
+    <text x="43" y="135" font-size="112" font-weight="700" letter-spacing="-5" fill="var(--ink)">Moein<tspan fill="var(--accent)">.</tspan></text>
+    <text x="48" y="206" font-size="39" font-weight="600" letter-spacing="-1" fill="var(--body)">Network &amp; Infrastructure</text>
   </g>
 </svg>
