@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="106" viewBox="0 0 1000 106" role="img" aria-labelledby="name detail">
+  <title id="name">HEART Skills</title><desc id="detail">Design a character, storyboard a scene and render a short film.</desc>
+  <style>
+    :root{--base:#f8fafc;--rule:#d8e2eb;--ink:#152c43;--muted:#40576c;--tone:#6f49b4}
+    @media(prefers-color-scheme:dark){:root{--base:#111b26;--rule:#2f4051;--ink:#eef6ff;--muted:#b0c6d9;--tone:#c3aaff}}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .small{display:none}
+    @media(max-width:610px){.large{display:none}.small{display:inline}}
+  </style>
+  <rect x="1" y="1" width="998" height="104" rx="16" fill="var(--base)" stroke="var(--rule)" stroke-width="1.5"/>
+  <rect x="22" y="19" width="68" height="68" rx="17" fill="var(--tone)" opacity=".10"/>
+  <g fill="none" stroke="var(--tone)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path transform="translate(32 29)" d="M5 16h38v25H5ZM5 16 3 8l36-5 3 8ZM13 7l7 7M26 5l7 7M20 23v12l10-6Z"/>
+    <path d="M945 65l24-24m-22 0h22v22"/>
+  </g>
+  <g class="large">
+    <text x="114" y="45" font-size="26" font-weight="650" fill="var(--ink)">HEART Skills</text>
+    <text x="114" y="77" font-size="20" fill="var(--muted)">Design a character, storyboard a scene and render a short film.</text>
+    <text x="898" y="59" font-size="16" letter-spacing="2" text-anchor="end" font-weight="700" fill="var(--tone)">WEBGL</text>
+  </g>
+  <g class="small">
+    <text x="116" y="47" font-size="42" font-weight="700" fill="var(--ink)">HEART Skills</text>
+    <text x="116" y="87" font-size="34" fill="var(--muted)">Character design to Movie Director</text>
+  </g>
+</svg>
