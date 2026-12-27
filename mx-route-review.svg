@@ -1,25 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="106" viewBox="0 0 1000 106" role="img" aria-labelledby="name detail">
-  <title id="name">MX Route Review</title><desc id="detail">Check saved DNS answers to explain mail routing failures.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="46" role="img" aria-labelledby="name detail">
+  <title id="name">MX Route Review</title><desc id="detail">Diagnose mail routing from saved DNS records.</desc>
   <style>
     :root{--base:#f8fafc;--rule:#d8e2eb;--ink:#152c43;--muted:#40576c;--tone:#0c62b4}
     @media(prefers-color-scheme:dark){:root{--base:#111b26;--rule:#2f4051;--ink:#eef6ff;--muted:#b0c6d9;--tone:#77baff}}
     text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
     .small{display:none}
-    @media(max-width:610px){.large{display:none}.small{display:inline}}
+    @media(max-width:680px){.tag{display:none}}
+    @media(max-width:590px){.large{display:none}.small{display:inline}}
+    @media(max-width:243px){.arrow{display:none}}
   </style>
-  <rect x="1" y="1" width="998" height="104" rx="16" fill="var(--base)" stroke="var(--rule)" stroke-width="1.5"/>
-  <rect x="22" y="19" width="68" height="68" rx="17" fill="var(--tone)" opacity=".10"/>
-  <g fill="none" stroke="var(--tone)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
-    <path transform="translate(32 29)" d="M5 10h38v28H5ZM5 11l19 15 19-15M5 37l13-14M43 37 30 23"/>
-    <path d="M945 65l24-24m-22 0h22v22"/>
+  <rect y="2" width="100%" height="42" rx="7" fill="var(--base)"/>
+  <g fill="none" stroke="var(--tone)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+    <path transform="translate(12 13) scale(.41667)" d="M5 10h38v28H5ZM5 11l19 15 19-15M5 37l13-14M43 37 30 23"/>
   </g>
+  <text class="arrow" x="100%" dx="-13" y="28" font-size="16" text-anchor="end" fill="var(--tone)">↗</text>
   <g class="large">
-    <text x="114" y="45" font-size="26" font-weight="650" fill="var(--ink)">MX Route Review</text>
-    <text x="114" y="77" font-size="20" fill="var(--muted)">Check saved DNS answers to explain mail routing failures.</text>
-    <text x="898" y="59" font-size="16" letter-spacing="2" text-anchor="end" font-weight="700" fill="var(--tone)">PYTHON</text>
+    <text x="43" y="28" font-size="15" font-weight="650" fill="var(--ink)">MX Route Review</text>
+    <text x="213" y="28" font-size="14" fill="var(--muted)">Diagnose mail routing from saved DNS records.</text>
+    <text class="tag" x="100%" dx="-43" y="27" font-size="11" letter-spacing="1" text-anchor="end" font-weight="650" fill="var(--tone)">PYTHON</text>
   </g>
   <g class="small">
-    <text x="116" y="47" font-size="42" font-weight="700" fill="var(--ink)">MX Route Review</text>
-    <text x="116" y="87" font-size="34" fill="var(--muted)">Offline mail routing checks</text>
+    <text x="43" y="20" font-size="14" font-weight="650" fill="var(--ink)">MX Route Review</text>
+    <text x="43" y="36" font-size="12" fill="var(--muted)">Mail routing checks</text>
   </g>
 </svg>
